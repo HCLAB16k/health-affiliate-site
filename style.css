@@ -596,3 +596,19 @@ article sup.cite { white-space: nowrap; font-size: 0.68em; color: var(--ink-soft
   footer.site-footer a { display: inline-block; padding: 4px 0; }
 }
 table.compare:has(th:nth-child(6)) th, table.compare:has(th:nth-child(6)) td { min-width: 0; }
+
+/* ---------- UX audit 2026-12-01 (org/ux/2026-12-01.md #1 #5 #7 #9) ---------- */
+.pr-badge { text-wrap: balance; }
+@media (max-width: 640px) {
+  nav.cat-nav .inner { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 8px; }
+  nav.cat-nav a { font-size: 0.74rem; letter-spacing: 0; }
+  /* two-column tables stay as tables on phones */
+  table.compare:not(:has(tr > :nth-child(3))) { display: table; }
+  table.compare:not(:has(tr > :nth-child(3))) tbody { display: table-row-group; }
+  table.compare:not(:has(tr > :nth-child(3))) tr { display: table-row; border: 0; margin: 0; }
+  table.compare:not(:has(tr > :nth-child(3))) tr:first-child { display: table-row; }
+  table.compare:not(:has(tr > :nth-child(3))) th,
+  table.compare:not(:has(tr > :nth-child(3))) td { display: table-cell; width: auto; border-bottom: 1px solid var(--line); padding: 10px 12px; }
+  table.compare:not(:has(tr > :nth-child(3))) td::before { content: none; }
+  table.compare:not(:has(tr > :nth-child(3))) td:first-child { font-size: inherit; }
+}
