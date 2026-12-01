@@ -1,5 +1,5 @@
 {
-  "today": "2026-11-23",
+  "today": "2026-11-30",
   "auto": {
     "articles": 37,
     "articles_by_category": {
@@ -89,7 +89,7 @@
         "status": "進行中（リンク URL 待ち）"
       }
     ],
-    "x_scheduled_upcoming": 6,
+    "x_scheduled_upcoming": 3,
     "x_last_scheduled": "2026-12-07"
   }
 }
