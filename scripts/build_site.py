@@ -82,9 +82,13 @@ assert n == 1, "panel not found"
 latest = (
     '  <section class="articles">\n'
     '    <div class="wrap">\n'
+    '      <h2 class="section-title"><span>比較・選び方のページ</span></h2>\n'
+    '      <div class="category-grid">\n'
+    + "".join(card(a, "") for c in data.get("compare_slugs", []) for a in arts if a["slug"] == c)
+    + '      </div>\n'
     '      <h2 class="section-title"><span>最新記事</span></h2>\n'
     '      <div class="category-grid">\n'
-    + "".join(card(a, "") for a in arts[: data["latest_count"]])
+    + "".join(card(a, "") for a in [b for b in arts if b["slug"] not in data.get("compare_slugs", [])][: data["latest_count"]])
     + '      </div>\n'
     '      <p class="all-cats">カテゴリから探す：'
     + " / ".join(f'<a href="category/{c["id"]}.html">{c["name"]}</a>' for c in cats)
