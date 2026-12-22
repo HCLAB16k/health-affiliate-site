@@ -74,6 +74,38 @@ def load_items(date, kind="link"):
     return items
 
 
+def _first_line(item):
+    return item["text"].removeprefix("#PR ").split("\n")[0].strip()
+
+
+def _is_question(item):
+    """R2: type Q or I always counts; otherwise a first line ending in ？ counts."""
+    return item.get("type") in ("Q", "I") or _first_line(item).endswith("？")
+
+
+def _first_char_class(item):
+    """R5: class of the first character of the first line (style guide 3章)."""
+    line = _first_line(item)
+    if not line:
+        return None
+    c = line[0]
+    if c.isdigit():
+        return "digit"
+    if c in "「":
+        return "kagi"
+    if c in "【":
+        return "sumitsuki"
+    if c.isascii() and c.isalpha():
+        return "latin"
+    if "\u30a0" <= c <= "\u30ff":
+        return "katakana"
+    if "\u3040" <= c <= "\u309f":
+        return "hiragana"
+    if "\u4e00" <= c <= "\u9fff":
+        return "kanji"
+    return None
+
+
 def rotation_warnings(upcoming):
     """Style guide v2 (0053): vary the post type and the first line.
     Warnings only, so a rotation slip never blocks posting; --check makes them fatal."""
@@ -84,8 +116,12 @@ def rotation_warnings(upcoming):
             out.append(f'{a["date"]} and {b["date"]} both use type {a["type"]}')
     for i in range(len(seq)):
         last5 = seq[max(0, i - 4): i + 1]
-        if len(last5) == 5 and sum(x["text"].removeprefix("#PR ").split("\n")[0].rstrip().endswith("？") for x in last5) > 2:
-            out.append(f'more than 2 question first lines in the 5 posts up to {seq[i]["date"]}')
+        if len(last5) == 5 and sum(_is_question(x) for x in last5) > 2:
+            out.append(f'more than 2 question posts (type Q/I or first line ending in ？) in the 5 posts up to {seq[i]["date"]}')
+    for a, b in zip(seq, seq[1:]):
+        ca, cb = _first_char_class(a), _first_char_class(b)
+        if ca and ca == cb:
+            out.append(f'{a["date"]} and {b["date"]} both start with {ca} (R5)')
     for x in seq:
         if x["date"] >= "2026-10-30" and not x.get("type"):
             out.append(f'{x["date"]} {x["article"]} has no "type"')
